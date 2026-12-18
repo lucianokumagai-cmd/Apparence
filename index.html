@@ -523,8 +523,8 @@ details p{margin:0 0 20px;color:var(--muted);max-width:62ch}
           <input id="f-nome" name="nome" type="text" autocomplete="name" required maxlength="120">
         </div>
         <div class="field">
-          <label for="f-whats">WhatsApp ou telefone, com DDD *</label>
-          <input id="f-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" required maxlength="25">
+          <label for="f-whats">WhatsApp ou telefone com DDD *</label>
+          <input id="f-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 00000-0000" required maxlength="16">
         </div>
         <div class="field">
           <label for="f-email">E-mail <span class="opt">(opcional)</span></label>
@@ -617,6 +617,19 @@ details p{margin:0 0 20px;color:var(--muted);max-width:62ch}
   if(!form) return;
   var ok = document.getElementById('f-ok'), erro = document.getElementById('f-erro'), btn = document.getElementById('f-enviar');
 
+  // Máscara do telefone: (11) 00000-0000 (celular) ou (11) 0000-0000 (fixo)
+  function mascara(v){
+    var d = v.replace(/\D/g,'');
+    if(d.length > 11 && d.indexOf('55') === 0) d = d.slice(2); // aceita número colado com +55
+    d = d.slice(0,11);
+    if(d.length === 0) return '';
+    if(d.length <= 2) return '(' + d;
+    if(d.length <= 6) return '(' + d.slice(0,2) + ') ' + d.slice(2);
+    if(d.length <= 10) return '(' + d.slice(0,2) + ') ' + d.slice(2,6) + '-' + d.slice(6);
+    return '(' + d.slice(0,2) + ') ' + d.slice(2,7) + '-' + d.slice(7);
+  }
+  form.whatsapp.addEventListener('input', function(){ this.value = mascara(this.value); });
+
   function showErro(msg){
     erro.innerHTML = msg;
     erro.hidden = false;
@@ -632,7 +645,7 @@ details p{margin:0 0 20px;color:var(--muted);max-width:62ch}
     var email = form.email.value.trim();
 
     if(nome.length < 2){ showErro('Informe o seu nome.'); form.nome.focus(); return; }
-    if(fone.replace(/\D/g,'').length < 10){ showErro('Informe um telefone com DDD, por exemplo (11) 90000-0000.'); form.whatsapp.focus(); return; }
+    if(fone.replace(/\D/g,'').length < 10){ showErro('Informe um telefone com DDD, por exemplo (11) 00000-0000.'); form.whatsapp.focus(); return; }
     if(email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ showErro('Confira o e-mail informado.'); form.email.focus(); return; }
     if(!form.lgpd.checked){ showErro('Para enviar, marque a autorização de uso dos dados.'); form.lgpd.focus(); return; }
     if(form.site.value){ ok.hidden = false; form.reset(); return; } // campo-armadilha preenchido por robôs
