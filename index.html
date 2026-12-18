@@ -78,7 +78,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-of
 .header{border-bottom:1px solid var(--line)}
 .header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;padding-top:10px;padding-bottom:6px}
 .brand{display:inline-flex;align-items:center;min-height:44px}
-.brand img{display:block;height:46px;width:auto;mix-blend-mode:multiply}
+.brand img{display:block;height:72px;width:auto;mix-blend-mode:multiply}
 .header .btn{min-height:44px;padding:0 14px;font-size:14px}
 .nav{order:3;flex:1 0 100%;display:flex;gap:0 22px;overflow-x:auto;font-size:16px;font-weight:500;scrollbar-width:none}
 .nav::-webkit-scrollbar{display:none}
@@ -161,9 +161,31 @@ details p{margin:0 0 20px;color:var(--muted);max-width:62ch}
 
 /* Chamada final */
 .final{background:var(--tint);border-top:1px solid var(--line)}
-.final .wrap{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.final .wrap{display:grid;gap:40px;align-items:start}
+.final-text{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
 .final h2{font-size:clamp(30px,4.6vw,52px);max-width:18ch}
 .final p{max-width:50ch;color:var(--muted)}
+
+/* Formulário de contato */
+.form-card{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,4vw,36px);display:flex;flex-direction:column;gap:18px}
+.form-card h3{font-size:26px}
+.form-card .hint{font-size:16px;color:var(--muted)}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-weight:600;font-size:16px}
+.field .opt{font-weight:400;color:var(--muted)}
+.field input,.field select,.field textarea{font:inherit;font-size:17px;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px;width:100%}
+.field textarea{min-height:104px;resize:vertical}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--muted);line-height:1.5}
+.consent input{flex:none;width:22px;height:22px;margin-top:2px;accent-color:var(--accent)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-card button.btn{cursor:pointer;font-family:inherit;width:100%}
+.form-card button.btn:disabled{opacity:.65;cursor:wait}
+.form-msg{font-size:16px;font-weight:500;border-radius:14px;padding:14px 16px}
+.form-msg[hidden]{display:none}
+.form-msg.ok{background:var(--tint);color:var(--ink)}
+.form-msg.err{background:#FBE9E7;color:#7A1F14}
+.form-msg a{color:inherit;font-weight:600}
 
 /* Rodapé */
 .footer .wrap{padding-top:56px;padding-bottom:32px;display:flex;flex-direction:column;gap:40px}
@@ -192,7 +214,7 @@ details p{margin:0 0 20px;color:var(--muted);max-width:62ch}
   body{padding-bottom:0}
   .wrap{padding:0 32px}
   .header .wrap{flex-wrap:nowrap;gap:4px 24px;padding-top:12px;padding-bottom:12px}
-  .brand img{height:52px}
+  .brand img{height:96px}
   .header .btn{min-height:48px;padding:0 26px;font-size:17px}
   .nav{order:0;flex:0 1 auto;overflow:visible;gap:0 26px}
   .hero .wrap{grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
@@ -203,6 +225,7 @@ details p{margin:0 0 20px;color:var(--muted);max-width:62ch}
   .where .wrap{grid-template-columns:1fr 1.15fr;gap:64px}
   .map{height:440px}
   .footer-grid{grid-template-columns:.8fr 1.1fr 1.3fr 1.3fr}
+  .final .wrap{grid-template-columns:1fr 1.1fr;gap:64px}
   .sticky{display:none}
 }
 @media (prefers-reduced-motion:reduce){
@@ -483,11 +506,61 @@ details p{margin:0 0 20px;color:var(--muted);max-width:62ch}
   </section>
 
   <!-- 11. CHAMADA FINAL -->
-  <section class="section final" style="padding:clamp(48px,7vw,84px) 0">
+  <section class="section final" id="contato" style="padding:clamp(48px,7vw,84px) 0">
     <div class="wrap">
-      <h2>Vamos conversar sobre o seu sorriso?</h2>
-      <p>Envie uma mensagem pelo WhatsApp e agende a sua avaliação na Apparence Odontologia.</p>
-      <a class="btn btn-primary btn-lg" href="https://wa.me/5511960717526?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+      <div class="final-text">
+        <h2>Vamos conversar sobre o seu sorriso?</h2>
+        <p>Deixe os seus dados e a equipe da Apparence entra em contato para combinar a sua avaliação. Se preferir, chame direto pelo WhatsApp.</p>
+        <a class="btn btn-primary btn-lg" href="https://wa.me/5511960717526?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+      </div>
+
+      <form class="form-card" id="form-contato" novalidate>
+        <h3>Receba o nosso contato</h3>
+        <p class="hint">Campos com * são obrigatórios.</p>
+
+        <div class="field">
+          <label for="f-nome">Nome *</label>
+          <input id="f-nome" name="nome" type="text" autocomplete="name" required maxlength="120">
+        </div>
+        <div class="field">
+          <label for="f-whats">WhatsApp ou telefone, com DDD *</label>
+          <input id="f-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" required maxlength="25">
+        </div>
+        <div class="field">
+          <label for="f-email">E-mail <span class="opt">(opcional)</span></label>
+          <input id="f-email" name="email" type="email" autocomplete="email" maxlength="160">
+        </div>
+        <div class="field">
+          <label for="f-interesse">Sobre o que você quer conversar?</label>
+          <select id="f-interesse" name="interesse">
+            <option value="">Selecione</option>
+            <option>Avaliação e prevenção</option>
+            <option>Clareamento dental</option>
+            <option>Restaurações estéticas</option>
+            <option>Facetas e lentes</option>
+            <option>Ortodontia</option>
+            <option>Implantes e próteses</option>
+            <option>Outro assunto</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-msg">Mensagem <span class="opt">(opcional)</span></label>
+          <textarea id="f-msg" name="mensagem" maxlength="800"></textarea>
+        </div>
+
+        <div class="hp" aria-hidden="true">
+          <label>Não preencha este campo <input type="text" name="site" tabindex="-1" autocomplete="off"></label>
+        </div>
+
+        <label class="consent">
+          <input type="checkbox" id="f-lgpd" name="lgpd" required>
+          <span>Concordo que a Apparence Odontologia use meus dados apenas para entrar em contato sobre a minha avaliação, conforme a LGPD. *</span>
+        </label>
+
+        <button class="btn btn-primary btn-lg" type="submit" id="f-enviar">Enviar</button>
+        <div class="form-msg ok" id="f-ok" role="status" hidden>Recebemos os seus dados. A equipe da Apparence entra em contato em breve.</div>
+        <div class="form-msg err" id="f-erro" role="alert" hidden></div>
+      </form>
     </div>
   </section>
 
@@ -532,6 +605,59 @@ details p{margin:0 0 20px;color:var(--muted);max-width:62ch}
   var bar=document.querySelector('.sticky'),hero=document.getElementById('inicio');
   if(!bar||!hero||!('IntersectionObserver' in window)) return;
   new IntersectionObserver(function(e){bar.classList.toggle('show',!e[0].isIntersecting)},{threshold:0}).observe(hero);
+})();
+
+/* Formulário de contato: envia para a planilha do Google Drive via Google Apps Script */
+(function(){
+  // Cole aqui o endereço do aplicativo da web (termina em /exec). Veja o passo a passo enviado junto.
+  var SCRIPT_URL = '';
+  var WHATS = 'https://wa.me/5511960717526?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o.';
+
+  var form = document.getElementById('form-contato');
+  if(!form) return;
+  var ok = document.getElementById('f-ok'), erro = document.getElementById('f-erro'), btn = document.getElementById('f-enviar');
+
+  function showErro(msg){
+    erro.innerHTML = msg;
+    erro.hidden = false;
+    ok.hidden = true;
+  }
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    ok.hidden = true; erro.hidden = true;
+
+    var nome = form.nome.value.trim();
+    var fone = form.whatsapp.value.trim();
+    var email = form.email.value.trim();
+
+    if(nome.length < 2){ showErro('Informe o seu nome.'); form.nome.focus(); return; }
+    if(fone.replace(/\D/g,'').length < 10){ showErro('Informe um telefone com DDD, por exemplo (11) 90000-0000.'); form.whatsapp.focus(); return; }
+    if(email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ showErro('Confira o e-mail informado.'); form.email.focus(); return; }
+    if(!form.lgpd.checked){ showErro('Para enviar, marque a autorização de uso dos dados.'); form.lgpd.focus(); return; }
+    if(form.site.value){ ok.hidden = false; form.reset(); return; } // campo-armadilha preenchido por robôs
+
+    if(!SCRIPT_URL){
+      showErro('O envio do formulário ainda não está ativo. Fale com a gente pelo <a href="'+WHATS+'" target="_blank" rel="noopener">WhatsApp</a>.');
+      return;
+    }
+
+    var dados = new URLSearchParams();
+    dados.set('nome', nome);
+    dados.set('whatsapp', fone);
+    dados.set('email', email);
+    dados.set('interesse', form.interesse.value);
+    dados.set('mensagem', form.mensagem.value.trim());
+    dados.set('lgpd', 'Sim');
+    dados.set('site', form.site.value);
+    dados.set('origem', location.href);
+
+    btn.disabled = true; btn.textContent = 'Enviando...';
+    fetch(SCRIPT_URL, {method:'POST', mode:'no-cors', body:dados})
+      .then(function(){ ok.hidden = false; form.reset(); ok.scrollIntoView({block:'nearest'}); })
+      .catch(function(){ showErro('Não foi possível enviar agora. Tente de novo ou fale com a gente pelo <a href="'+WHATS+'" target="_blank" rel="noopener">WhatsApp</a>.'); })
+      .then(function(){ btn.disabled = false; btn.textContent = 'Enviar'; });
+  });
 })();
 </script>
 </body>
